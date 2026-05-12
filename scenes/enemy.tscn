@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://js3cx5v6flt7"]
+
+[ext_resource type="Texture2D" uid="uid://clb5aspjpxqjk" path="res://assets/images/enemies/basic.png" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://d1puekjyeo66t" path="res://scripts/enemy.gd" id="1_md0e3"]
+[ext_resource type="PackedScene" uid="uid://bgoyfup4k5h14" path="res://scenes/health_bar.tscn" id="3_4ra3w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_roy8y"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmu02"]
+atlas = ExtResource("1_7p1mj")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_md0e3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_roy8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmu02")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ra3w"]
+size = Vector2(42, 51)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_md0e3"]
+size = Vector2(23, 42)
+
+[node name="Zombie" type="CharacterBody2D" unique_id=813274750]
+scale = Vector2(0.5, 0.5)
+collision_layer = 2
+collision_mask = 3
+slide_on_ceiling = false
+script = ExtResource("1_md0e3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1618098320]
+sprite_frames = SubResource("SpriteFrames_md0e3")
+autoplay = "default"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=207078366]
+position = Vector2(1.5, 11)
+disable_mode = 2
+collision_layer = 2
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=614001034]
+position = Vector2(-1.5, -0.5)
+shape = SubResource("RectangleShape2D_4ra3w")
+
+[node name="Hurtbox" type="CollisionShape2D" parent="." unique_id=1901102861]
+position = Vector2(1, 11)
+shape = SubResource("RectangleShape2D_md0e3")
+
+[node name="HitCooldown" type="Timer" parent="." unique_id=1536430949]
+wait_time = 2.0
+
+[node name="HealthBar" parent="." unique_id=25520891 instance=ExtResource("3_4ra3w")]
+position = Vector2(-9, -16)
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_exited" from="Hitbox" to="." method="_on_hitbox_body_exited"]
+[connection signal="timeout" from="HitCooldown" to="." method="_on_hit_cooldown_timeout"]

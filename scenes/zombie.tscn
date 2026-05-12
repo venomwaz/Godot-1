@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dwky4iqhxoxr4"]
+
+[ext_resource type="Script" uid="uid://bogw4ss1vnan7" path="res://zombie.gd" id="1_roy8y"]
+[ext_resource type="Texture2D" uid="uid://clb5aspjpxqjk" path="res://assets/images/enemies/basic.png" id="1_uiaus"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_roy8y"]
+atlas = ExtResource("1_uiaus")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmu02"]
+atlas = ExtResource("1_uiaus")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eseir"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_roy8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jmu02")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7nqyo"]
+size = Vector2(13, 43)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jmu02"]
+radius = 111.040535
+
+[node name="Zombie" type="CharacterBody2D" unique_id=456387149]
+script = ExtResource("1_roy8y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=755096207]
+sprite_frames = SubResource("SpriteFrames_eseir")
+frame_progress = 0.99106014
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=861814798]
+position = Vector2(0.5, 10.5)
+shape = SubResource("RectangleShape2D_7nqyo")
+
+[node name="Sight" type="Area2D" parent="." unique_id=1259114317]
+input_pickable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sight" unique_id=1644633384]
+shape = SubResource("CircleShape2D_jmu02")
+
+[connection signal="body_entered" from="Sight" to="." method="_on_sight_body_entered"]

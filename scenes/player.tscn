@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://cpbf4pspn0qcy"]
+
+[ext_resource type="Script" uid="uid://bj3nl71r84j4b" path="res://scripts/player.gd" id="1_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://t0e1lax72rpi" path="res://assets/images/player/main/die.png" id="2_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://x5artvn5oc45" path="res://assets/images/player/main/attack.png" id="2_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://c57t8pqhotlv5" path="res://assets/images/player/main/idle.png" id="3_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://chsxoaieqt434" path="res://assets/images/player/main/jump.png" id="4_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://t3xw53xig1jh" path="res://assets/images/player/main/run.png" id="5_qlg0r"]
+[ext_resource type="PackedScene" uid="uid://bgoyfup4k5h14" path="res://scenes/health_bar.tscn" id="7_fjrip"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
+atlas = ExtResource("3_qlg0r")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("3_qlg0r")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
+atlas = ExtResource("4_tuyoq")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("4_tuyoq")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("5_qlg0r")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_k8pa6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tuyoq")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qlg0r")
+}],
+"loop": true,
+"name": &"die",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fjrip")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ur7pv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tuyoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}],
+"loop": true,
+"name": &"running",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qlg0r"]
+size = Vector2(20.5, 52.333336)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tuyoq"]
+radius = 16.62077
+
+[node name="Player" type="CharacterBody2D" unique_id=1393829899 groups=["player"]]
+light_mask = 3
+visibility_layer = 3
+texture_filter = 1
+position = Vector2(30, 33)
+script = ExtResource("1_qlg0r")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=202255336]
+texture_filter = 1
+position = Vector2(0, 0.33333302)
+sprite_frames = SubResource("SpriteFrames_k8pa6")
+animation = &"attack"
+autoplay = "idle"
+frame_progress = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=473201392]
+position = Vector2(-0.75, 6.166668)
+shape = SubResource("RectangleShape2D_qlg0r")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1403777034]
+position = Vector2(29.5, 0.5)
+metadata/_edit_group_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=204503584]
+limit_left = 0
+limit_top = 0
+limit_right = 3469
+limit_bottom = 871
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=1848334251]
+position = Vector2(29.5, 0.5)
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=605610274]
+light_mask = 3
+visibility_layer = 3
+shape = SubResource("CircleShape2D_tuyoq")
+
+[node name="HealthBar" parent="." unique_id=25520891 instance=ExtResource("7_fjrip")]
+position = Vector2(-10, 34.5)
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
+[connection signal="body_entered" from="Hurtbox" to="." method="_on_hurtbox_body_entered"]
