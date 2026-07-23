@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://by86hk4ieroj6"]
+
+[ext_resource type="Script" uid="uid://drwq507303b6r" path="res://scripts/level_up_menu.gd" id="1_vkovp"]
+[ext_resource type="Shader" uid="uid://b4simq6jjfqmk" path="res://shaders/new_shader.gdshader" id="2_eslux"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o5r7b"]
+shader = ExtResource("2_eslux")
+shader_parameter/lod = 0.0
+
+[node name="LevelUpMenu" type="Control" unique_id=1350683405]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vkovp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=108695596]
+material = SubResource("ShaderMaterial_o5r7b")
+layout_mode = 0
+offset_right = 643.0
+offset_bottom = 362.0
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1331596346]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -51.5
+offset_top = -68.0
+offset_right = 51.5
+offset_bottom = 68.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1799928562]
+process_mode = 3
+layout_mode = 2
+
+[node name="DMG UP" type="Button" parent="PanelContainer/VBoxContainer" unique_id=788842093]
+layout_mode = 2
+text = "DAMAGE UP"
+
+[node name="SPD UP" type="Button" parent="PanelContainer/VBoxContainer" unique_id=79264303]
+layout_mode = 2
+text = "SPEED UP"
+
+[node name="HP UP" type="Button" parent="PanelContainer/VBoxContainer" unique_id=847417268]
+process_mode = 3
+layout_mode = 2
+text = "HP UP"
+
+[node name="RANG UP" type="Button" parent="PanelContainer/VBoxContainer" unique_id=2018528702]
+layout_mode = 2
+text = "RANGE UP
+"
+
+[node name="MAT UP" type="Button" parent="PanelContainer/VBoxContainer" unique_id=394338656]
+layout_mode = 2
+text = "BULLET DMG UP"
+
+[node name="CLD DWN" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1246349268]
+layout_mode = 2
+text = "SHOT CLD DWN"
+
+[node name="PIR UP" type="Button" parent="PanelContainer/VBoxContainer" unique_id=296130185]
+layout_mode = 2
+text = "PIERCE UP"
+
+[node name="Resume" type="Button" parent="PanelContainer/VBoxContainer" unique_id=1662040722]
+layout_mode = 2
+text = "Skip"
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/DMG UP" to="." method="_on_dmg_up_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/SPD UP" to="." method="_on_spd_up_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/HP UP" to="." method="_on_hp_up_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/RANG UP" to="." method="_on_rang_up_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/MAT UP" to="." method="_on_mat_up_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/CLD DWN" to="." method="_on_cld_dwn_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/PIR UP" to="." method="_on_pir_up_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/Resume" to="." method="_on_resume_pressed"]

@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bmlcf7k30tpv8"]
+
+[ext_resource type="Texture2D" uid="uid://clik7ax7cakkg" path="res://assets/images/ui/inventory-background.png" id="1_8fe1o"]
+[ext_resource type="Script" uid="uid://isctp8vx0gkp" path="res://scripts/wave_manager.gd" id="1_68qdn"]
+[ext_resource type="FontFile" uid="uid://bnfyq5g27m117" path="res://assets/fonts/Square-Black.ttf" id="4_68qdn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k3by3"]
+font = ExtResource("4_68qdn")
+
+[node name="WaveManagerUI" type="Control" unique_id=1265880453]
+layout_mode = 3
+anchor_right = 0.23400001
+anchor_bottom = 0.19700001
+offset_right = 0.23999023
+offset_bottom = 0.0799942
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_68qdn")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=842495445]
+texture_filter = 1
+layout_mode = 1
+offset_right = 166.485
+offset_bottom = 41.0
+texture = ExtResource("1_8fe1o")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="HBoxContainer" type="HBoxContainer" parent="NinePatchRect" unique_id=1145533823]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = -32.0
+offset_right = 161.0
+offset_bottom = -6.0
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="NinePatchRect" unique_id=1503316941]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "NEXT WAVE:"
+label_settings = SubResource("LabelSettings_k3by3")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=1437285197]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

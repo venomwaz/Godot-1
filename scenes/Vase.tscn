@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dt7o41dq0gl74"]
+
+[ext_resource type="Texture2D" uid="uid://c2lcvs56jv5b4" path="res://assets/images/Tilemap/vase.png" id="1_2u2bb"]
+[ext_resource type="Script" uid="uid://5ur6cq3x4jb3" path="res://scripts/vase.gd" id="1_3ex51"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2u2bb"]
+rough = true
+bounce = 0.21
+absorbent = true
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3ex51"]
+radius = 7.0
+height = 16.0
+
+[node name="Vase" type="Node2D" unique_id=1168652156]
+script = ExtResource("1_3ex51")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=2026105316]
+collision_layer = 0
+collision_mask = 287
+mass = 10.0
+physics_material_override = SubResource("PhysicsMaterial_2u2bb")
+continuous_cd = 1
+contact_monitor = true
+
+[node name="Sprite2D" type="Sprite2D" parent="RigidBody2D" unique_id=595712428]
+texture_filter = 1
+texture = ExtResource("1_2u2bb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=1463313020]
+shape = SubResource("CapsuleShape2D_3ex51")
+
+[connection signal="body_entered" from="RigidBody2D" to="." method="_on_rigid_body_2d_body_entered"]

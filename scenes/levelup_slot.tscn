@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://d0rd1v120h3eo"]
+
+[ext_resource type="Texture2D" uid="uid://bp6umtq52enws" path="res://assets/images/ui/inventory-slot.png" id="1_7gkwy"]
+[ext_resource type="Script" uid="uid://lnsf3euyvk0u" path="res://scripts/levelup_slot.gd" id="1_vglo4"]
+
+[node name="LevelUpSlot" type="Control" unique_id=1543991515]
+layout_mode = 3
+anchor_right = 0.025
+anchor_bottom = 0.044000003
+offset_bottom = 0.1599989
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vglo4")
+
+[node name="slot_icon" type="Sprite2D" parent="." unique_id=151368215]
+texture_filter = 1
+texture = ExtResource("1_7gkwy")
+centered = false
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1041157135]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+
+[node name="Panel" type="Panel" parent="CenterContainer" unique_id=1803987339]
+layout_mode = 2
+
+[node name="item_display" type="Sprite2D" parent="CenterContainer/Panel" unique_id=37192616]
+position = Vector2(-2.3841858e-07, 4.7683716e-07)
+scale = Vector2(0.375, 0.37500003)
+
+[node name="Button" type="Button" parent="CenterContainer/Panel" unique_id=319766755]
+layout_mode = 0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0

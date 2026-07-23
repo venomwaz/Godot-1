@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://u4ok2s4kefs1"]
+
+[ext_resource type="Script" uid="uid://dha3vkeknvmkk" path="res://scripts/bullet.gd" id="1_y25gk"]
+[ext_resource type="Texture2D" uid="uid://4424hgwyqjm8" path="res://icon.svg" id="2_l5glv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eoqba"]
+size = Vector2(131, 23)
+
+[node name="bullet" type="Area2D" unique_id=415230886]
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_y25gk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=622377841]
+self_modulate = Color(0, 0, 0, 1)
+position = Vector2(0, 2)
+rotation = 1.5707964
+scale = Vector2(0.1015625, 1)
+texture = ExtResource("2_l5glv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1853247874]
+position = Vector2(0.5, 1.5)
+shape = SubResource("RectangleShape2D_eoqba")
+
+[node name="VisibleOnScreenEnabler2D" type="VisibleOnScreenEnabler2D" parent="." unique_id=2065287588]
+rect = Rect2(-25, -5, 51, 13)
+
+[connection signal="screen_exited" from="VisibleOnScreenEnabler2D" to="." method="_on_visible_on_screen_enabler_2d_screen_exited"]

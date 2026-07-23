@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://d4eu0xs377sf5"]
+
+[ext_resource type="Script" uid="uid://bkc0nyq1qvd6u" path="res://scripts/weapon_ui.gd" id="1_0y1oc"]
+[ext_resource type="Texture2D" uid="uid://3byxbeeivdht" path="res://assets/images/ui/punch.png" id="1_kp2uy"]
+[ext_resource type="Texture2D" uid="uid://c2mly800hy55w" path="res://assets/images/ui/revolver.png" id="2_jceha"]
+[ext_resource type="Texture2D" uid="uid://dlvghovk72mle" path="res://assets/images/ui/shotgun.png" id="4_6r3xu"]
+
+[node name="Weapon_UI" type="Control" unique_id=1228979281]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0y1oc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=26651701]
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1262902113]
+anchors_preset = -1
+anchor_left = 0.087000005
+anchor_top = 0.049000002
+anchor_right = 0.087000005
+anchor_bottom = 0.049000002
+offset_left = -47.680004
+offset_top = 300.36
+offset_right = 64.31999
+offset_bottom = 335.36
+
+[node name="Weapon 1" type="Panel" parent="CanvasLayer/HBoxContainer" unique_id=929173150]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/HBoxContainer/Weapon 1" unique_id=2050676897]
+texture_filter = 1
+texture = ExtResource("1_kp2uy")
+centered = false
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer/Weapon 1" unique_id=61903281]
+custom_minimum_size = Vector2(27, 23)
+layout_mode = 0
+offset_left = 14.0
+offset_top = 18.0
+offset_right = 41.0
+offset_bottom = 41.0
+scale = Vector2(0.5, 0.5)
+text = "1"
+horizontal_alignment = 2
+
+[node name="Weapon 2" type="Panel" parent="CanvasLayer/HBoxContainer" unique_id=1459607997]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/HBoxContainer/Weapon 2" unique_id=308749470]
+modulate = Color(0.39723974, 0.39723974, 0.39723974, 1)
+texture_filter = 1
+position = Vector2(35, 0)
+texture = ExtResource("2_jceha")
+centered = false
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer/Weapon 2" unique_id=390834594]
+custom_minimum_size = Vector2(27, 23)
+layout_mode = 0
+offset_left = 48.0
+offset_top = 18.0
+offset_right = 75.0
+offset_bottom = 41.0
+scale = Vector2(0.5, 0.5)
+text = "2"
+horizontal_alignment = 2
+
+[node name="Weapon 3" type="Panel" parent="CanvasLayer/HBoxContainer" unique_id=22618748]
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer/HBoxContainer/Weapon 3" unique_id=174005599]
+texture_filter = 1
+position = Vector2(67, 0)
+texture = ExtResource("4_6r3xu")
+centered = false
+
+[node name="Label" type="Label" parent="CanvasLayer/HBoxContainer/Weapon 3" unique_id=1441489896]
+custom_minimum_size = Vector2(27, 23)
+layout_mode = 0
+offset_left = 80.0
+offset_top = 18.0
+offset_right = 107.0
+offset_bottom = 41.0
+scale = Vector2(0.5, 0.5)
+text = "3"
+horizontal_alignment = 2

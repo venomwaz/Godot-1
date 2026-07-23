@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://d4eu0xs377sf5"]
+
+[ext_resource type="Script" uid="uid://bkc0nyq1qvd6u" path="res://scripts/weapon_ui.gd" id="1_0y1oc"]
+[ext_resource type="FontFile" uid="uid://bnfyq5g27m117" path="res://assets/fonts/Square-Black.ttf" id="5_6r3xu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_0y1oc"]
+font = ExtResource("5_6r3xu")
+font_size = 64
+
+[node name="Weapon_UI" type="Control" unique_id=1228979281 groups=["ui"]]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0y1oc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=26651701]
+
+[node name="WeaponStart" type="Marker2D" parent="CanvasLayer" unique_id=1222743766]
+position = Vector2(0, 320)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=147879161]
+layout_direction = 2
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 570.0
+grow_vertical = 0
+
+[node name="AmmoCountLabel" type="Label" parent="CanvasLayer" unique_id=239155439]
+custom_minimum_size = Vector2(27, 23)
+offset_left = 461.0
+offset_top = 314.0
+offset_right = 781.0
+offset_bottom = 402.0
+scale = Vector2(0.5, 0.5)
+text = "0/0"
+label_settings = SubResource("LabelSettings_0y1oc")
+horizontal_alignment = 2
+
+[node name="WeaponStart2" type="Marker2D" parent="CanvasLayer" unique_id=1971572399]
+position = Vector2(477, 12)

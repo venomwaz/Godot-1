@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b88n2f02t7jd1"]
+
+[ext_resource type="Texture2D" uid="uid://bp6umtq52enws" path="res://assets/images/ui/inventory-slot.png" id="1_dfngl"]
+[ext_resource type="Script" uid="uid://dl3g3ec7ho2y3" path="res://inventory/inv_ui_slot.gd" id="1_jagxy"]
+[ext_resource type="PackedScene" uid="uid://bpuxeouqo48lg" path="res://inventory/item_panel.tscn" id="2_fcwim"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jagxy"]
+font_size = 8
+
+[node name="Panel" type="Panel" unique_id=1749881174]
+custom_minimum_size = Vector2(16, 16)
+offset_right = 16.0
+offset_bottom = 16.0
+script = ExtResource("1_jagxy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1404002709]
+texture_filter = 1
+position = Vector2(8, 8)
+texture = ExtResource("1_dfngl")
+
+[node name="CenterContainer" type="CenterContainer" parent="Sprite2D" unique_id=1663117013]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 7.999998
+
+[node name="ItemPanel" parent="Sprite2D/CenterContainer" unique_id=629789212 instance=ExtResource("2_fcwim")]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="." unique_id=1064459764]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -21.0
+offset_top = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "0"
+label_settings = SubResource("LabelSettings_jagxy")
+horizontal_alignment = 2
+
+[node name="Button" type="Button" parent="." unique_id=1822579872]
+layout_mode = 0
+offset_right = 16.0
+offset_bottom = 16.0
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_entered" from="Button" to="." method="_on_button_mouse_entered"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

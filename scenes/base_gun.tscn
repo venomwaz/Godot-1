@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://dlebixiu01i3p"]
+
+[ext_resource type="Script" uid="uid://bjtgmjh5yg7fa" path="res://scripts/gun.gd" id="1_m2o62"]
+[ext_resource type="Texture2D" uid="uid://bfpgxyxlmsp3l" path="res://assets/images/weapons/shotgun.png" id="2_ymsmn"]
+[ext_resource type="AudioStream" uid="uid://bxqmk1epnavoc" path="res://assets/sounds/gun.wav" id="3_ymsmn"]
+[ext_resource type="Texture2D" uid="uid://4424hgwyqjm8" path="res://icon.svg" id="4_lgt8y"]
+
+[node name="Gun" type="Node2D" unique_id=387330169 groups=["gun"]]
+script = ExtResource("1_m2o62")
+gun_max_range = 0.8
+arc = 1.0
+
+[node name="GunSprite" type="Sprite2D" parent="." unique_id=2002929162]
+texture_filter = 1
+position = Vector2(12, -1)
+scale = Vector2(1, 1.16)
+texture = ExtResource("2_ymsmn")
+
+[node name="GunSound" type="AudioStreamPlayer2D" parent="." unique_id=725269050]
+stream = ExtResource("3_ymsmn")
+max_distance = 2156.0
+attenuation = 3.2490113
+max_polyphony = 3
+
+[node name="Barrel" type="Node2D" parent="." unique_id=2111076874]
+position = Vector2(26, -2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Barrel" unique_id=1372652581]
+self_modulate = Color(1, 0, 0, 1)
+position = Vector2(2, -1)
+scale = Vector2(0.015624991, 0.023437504)
+texture = ExtResource("4_lgt8y")

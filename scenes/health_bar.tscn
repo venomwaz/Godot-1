@@ -1,11 +1,25 @@
 [gd_scene format=3 uid="uid://bgoyfup4k5h14"]
 
-[ext_resource type="Script" uid="uid://b61cx65sjtrox" path="res://scenes/health_bar.gd" id="1_6opq1"]
+[ext_resource type="Script" uid="uid://b61cx65sjtrox" path="res://scripts/health_bar.gd" id="1_6opq1"]
 [ext_resource type="Texture2D" uid="uid://cecjsfos00it2" path="res://assets/images/ui/bar.png" id="1_y3kqx"]
 [ext_resource type="Texture2D" uid="uid://g5emsqg6p5c6" path="res://assets/images/ui/health.png" id="2_6opq1"]
+[ext_resource type="FontFile" uid="uid://bnfyq5g27m117" path="res://assets/fonts/Square-Black.ttf" id="2_tujlf"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_5oo0i"]
+font = ExtResource("2_tujlf")
+font_size = 6
 
 [node name="HealthBar" type="Node2D" unique_id=25520891]
 script = ExtResource("1_6opq1")
+
+[node name="Label" type="Label" parent="." unique_id=1841482064]
+texture_filter = 1
+offset_left = -2.0
+offset_top = -7.0
+offset_right = 26.0
+offset_bottom = 1.0
+text = "100 / 100"
+label_settings = SubResource("LabelSettings_5oo0i")
 
 [node name="HealthUnder" type="Sprite2D" parent="." unique_id=983761496]
 texture_filter = 1

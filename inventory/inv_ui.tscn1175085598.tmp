@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://1ukohvmbxpg6"]
+
+[ext_resource type="Script" uid="uid://ck8haq8gvq5kq" path="res://inventory/inv_ui.gd" id="1_f2u1w"]
+[ext_resource type="Texture2D" uid="uid://dgh5871ex2ex3" path="res://inventory/inventory-background.png" id="2_w82yi"]
+[ext_resource type="PackedScene" uid="uid://b88n2f02t7jd1" path="res://inventory/inv_ui_slot.tscn" id="3_dn3an"]
+
+[node name="Inv_UI" type="Control" unique_id=18055888]
+custom_minimum_size = Vector2(82, 64)
+layout_mode = 3
+anchor_right = 0.256
+anchor_bottom = 0.356
+offset_right = -81.84001
+offset_bottom = -64.16
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+script = ExtResource("1_f2u1w")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=897435316]
+texture_filter = 1
+layout_mode = 0
+offset_right = 82.0
+offset_bottom = 64.0
+texture = ExtResource("2_w82yi")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="GridContainer" type="GridContainer" parent="NinePatchRect" unique_id=1818485114]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -28.0
+offset_right = 38.0
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 4
+
+[node name="inv_UI_slot" parent="NinePatchRect/GridContainer" unique_id=634228074 instance=ExtResource("3_dn3an")]
+layout_mode = 2

@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dx1ybjoq0g4gb"]
+
+[ext_resource type="Script" uid="uid://gjd34ojkl330" path="res://scripts/pause_manager.gd" id="1_r8yp4"]
+
+[node name="Pause" type="Control" unique_id=1350683405]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r8yp4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=12937926]
+layout_mode = 0
+offset_top = -1.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0, 0, 0, 0.48235294)
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1331596346]
+self_modulate = Color(1, 1, 1, 0.59607846)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.485
+anchor_top = 0.467
+anchor_right = 0.485
+anchor_bottom = 0.467
+offset_left = -61.400024
+offset_top = -45.119995
+offset_right = 61.099976
+offset_bottom = 44.880005
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Resume" type="Button" parent="PanelContainer" unique_id=1662040722]
+layout_mode = 2
+text = "Resume"
+
+[connection signal="pressed" from="PanelContainer/Resume" to="." method="_on_resume_pressed"]

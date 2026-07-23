@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://blyl0b1vpdpxb"]
+
+[ext_resource type="Script" uid="uid://b0vic47ftygn5" path="res://scripts/a_star.gd" id="1_y7805"]
+
+[node name="AStar" type="Node2D" unique_id=1272060402 groups=["astar"]]
+scale = Vector2(0.1, 0.1)
+script = ExtResource("1_y7805")

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://coi672g52gi7h"]
+
+[ext_resource type="Texture2D" uid="uid://dhnbyoy5eu88l" path="res://assets/images/lights/textures/circle.png" id="1_83xrv"]
+
+[node name="Light" type="PointLight2D" unique_id=423525952]
+energy = 1.3
+texture = ExtResource("1_83xrv")

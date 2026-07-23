@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Inventory_item" format=3 uid="uid://5f6qv0ltphl2"]
+
+[ext_resource type="Script" uid="uid://df4pxvuy66mph" path="res://inventory/inventory_item.gd" id="1_i0dfd"]
+[ext_resource type="Texture2D" uid="uid://q64hva10jaie" path="res://assets/images/Collectibles/stone.png" id="2_i0dfd"]
+
+[resource]
+script = ExtResource("1_i0dfd")
+name = "Stone"
+texture = ExtResource("2_i0dfd")
+max_stack_size = 16
+metadata/_custom_type_script = "uid://df4pxvuy66mph"

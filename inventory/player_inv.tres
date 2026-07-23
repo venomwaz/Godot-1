@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Inventory" format=3 uid="uid://kf65odst464r"]
+
+[ext_resource type="Script" uid="uid://u7yyne5l60st" path="res://inventory/inv_slot.gd" id="1_h4yv7"]
+[ext_resource type="Script" uid="uid://we2msekl6sxm" path="res://inventory/inventory.gd" id="3_7fuvg"]
+
+[resource]
+script = ExtResource("3_7fuvg")
+slots = Array[ExtResource("1_h4yv7")]([null, null, null, null, null, null, null, null, null, null, null])
+metadata/_custom_type_script = "uid://we2msekl6sxm"

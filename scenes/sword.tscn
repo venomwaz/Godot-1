@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dyk1x42umi4cn"]
+
+[ext_resource type="Script" uid="uid://c4mevibxty341" path="res://scripts/sword.gd" id="1_ycbs3"]
+[ext_resource type="Texture2D" uid="uid://xifv7dc54aey" path="res://assets/images/weapons/sword.png" id="2_n355p"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_n355p"]
+radius = 1.0
+
+[node name="Sword" type="Area2D" unique_id=1932209943]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("1_ycbs3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=803723070]
+texture_filter = 1
+position = Vector2(-19, 1)
+rotation = -3.1415925
+scale = Vector2(1.1895819, -0.5295586)
+texture = ExtResource("2_n355p")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=644463765]
+position = Vector2(-15, 1)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_n355p")
+
+[node name="Trail" type="Line2D" parent="." unique_id=940174232]
+width = 1.0
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

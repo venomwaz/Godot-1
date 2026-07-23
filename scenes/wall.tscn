@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://6r80q8boat3t"]
+
+[ext_resource type="Script" uid="uid://kkwmwa45mu5n" path="res://scripts/wall.gd" id="1_2ktk7"]
+[ext_resource type="Texture2D" uid="uid://bgxm7xjwbm467" path="res://assets/images/debris/crate.png" id="2_tdtm6"]
+[ext_resource type="AudioStream" uid="uid://cwist7pix8dk6" path="res://assets/sounds/woodstrain.wav" id="3_tdtm6"]
+[ext_resource type="AudioStream" uid="uid://mcx24hhrrn1f" path="res://assets/sounds/Knock.ogg" id="4_tdtm6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xduj2"]
+size = Vector2(64, 64)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=1824479082]
+texture_filter = 1
+collision_layer = 58
+collision_mask = 27
+script = ExtResource("1_2ktk7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=458643055]
+texture = ExtResource("2_tdtm6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=642320232]
+shape = SubResource("RectangleShape2D_xduj2")
+
+[node name="DieSFX" type="AudioStreamPlayer2D" parent="." unique_id=1848584897]
+stream = ExtResource("3_tdtm6")
+volume_db = -7.931
+pitch_scale = 1.17
+
+[node name="DamageSFX" type="AudioStreamPlayer2D" parent="." unique_id=1432271997]
+stream = ExtResource("4_tdtm6")
+volume_db = -13.174
+pitch_scale = 0.67
+
+[connection signal="finished" from="DieSFX" to="." method="_on_die_sfx_finished"]

@@ -1,0 +1,211 @@
+[gd_scene format=3 uid="uid://dacwx7v44cod"]
+
+[ext_resource type="Texture2D" uid="uid://clik7ax7cakkg" path="res://assets/images/ui/inventory-background.png" id="1_5acqs"]
+[ext_resource type="Script" uid="uid://drwq507303b6r" path="res://scripts/level_up_menu.gd" id="1_312hr"]
+[ext_resource type="PackedScene" uid="uid://d0rd1v120h3eo" path="res://scenes/levelup_slot.tscn" id="2_uk41u"]
+[ext_resource type="Texture2D" uid="uid://bfpgxyxlmsp3l" path="res://assets/images/weapons/shotgun.png" id="4_0scpi"]
+[ext_resource type="Texture2D" uid="uid://barb4j1uho2iw" path="res://assets/images/weapons/flint.png" id="4_fr58t"]
+[ext_resource type="Texture2D" uid="uid://bvqiahta462b" path="res://assets/images/weapons/pistol.png" id="4_pfiyw"]
+[ext_resource type="Texture2D" uid="uid://djoxcooqckcba" path="res://assets/images/weapons/mg.png" id="6_sw0f5"]
+[ext_resource type="Texture2D" uid="uid://d17sg4rlv6y3n" path="res://assets/images/weapons/negev.png" id="8_wca5f"]
+[ext_resource type="Texture2D" uid="uid://cc37rkuqopknk" path="res://assets/images/weapons/uzi.png" id="9_hpfo8"]
+[ext_resource type="Texture2D" uid="uid://da3inrfisqlw7" path="res://assets/images/weapons/deagle.png" id="10_x08fk"]
+[ext_resource type="Texture2D" uid="uid://bbnrbo5gv3co" path="res://assets/images/weapons/akimbo.png" id="11_ihj5c"]
+[ext_resource type="Texture2D" uid="uid://dbmrl3mgix6x5" path="res://assets/images/weapons/aa.png" id="12_ri4vi"]
+[ext_resource type="Texture2D" uid="uid://csjtcftu6cic8" path="res://assets/images/weapons/thanatos.png" id="13_h24a0"]
+[ext_resource type="Texture2D" uid="uid://dfx8idnjautlw" path="res://assets/images/weapons/elephant.png" id="14_vlyjv"]
+[ext_resource type="Texture2D" uid="uid://cl23q0stjyhji" path="res://assets/images/weapons/sawedoff.png" id="15_g85cl"]
+
+[node name="Control" type="Control" unique_id=1224167406]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_312hr")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=743782449]
+texture_filter = 1
+layout_mode = 0
+offset_left = 99.0
+offset_top = 52.0
+offset_right = 550.0
+offset_bottom = 302.0
+texture = ExtResource("1_5acqs")
+patch_margin_left = 6
+patch_margin_top = 6
+patch_margin_right = 6
+patch_margin_bottom = 6
+
+[node name="LevelUpSlot13" parent="NinePatchRect" unique_id=1543991515 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 392.0
+offset_top = 227.0
+offset_right = 432.0
+offset_bottom = 243.0
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("4_fr58t")
+
+[node name="LevelUpSlot3" parent="NinePatchRect" unique_id=454169975 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 97.0
+offset_top = 82.0
+offset_right = 113.0
+offset_bottom = 98.0
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("4_fr58t")
+
+[node name="LevelUpSlot" parent="NinePatchRect" unique_id=1512043587 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 97.0
+offset_top = 44.0
+offset_right = 97.0
+offset_bottom = 44.16
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("4_pfiyw")
+
+[node name="LevelUpSlot2" parent="NinePatchRect" unique_id=400011134 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 158.0
+offset_top = 95.0
+offset_right = 174.0
+offset_bottom = 111.0
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("6_sw0f5")
+
+[node name="LevelUpSlot4" parent="NinePatchRect" unique_id=786417902 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 58.0
+offset_top = 71.0
+offset_right = 74.0
+offset_bottom = 87.0
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("4_0scpi")
+
+[node name="LevelUpSlot5" parent="NinePatchRect" unique_id=881986018 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 175.0
+offset_top = 117.0
+offset_right = 191.0
+offset_bottom = 133.0
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("8_wca5f")
+
+[node name="LevelUpSlot6" parent="NinePatchRect" unique_id=1563720533 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 137.0
+offset_top = 72.0
+offset_right = 153.0
+offset_bottom = 88.0
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("9_hpfo8")
+
+[node name="LevelUpSlot7" parent="NinePatchRect" unique_id=146881072 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 137.0
+offset_top = 17.0
+offset_right = 153.0
+offset_bottom = 33.0
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("10_x08fk")
+
+[node name="LevelUpSlot8" parent="NinePatchRect" unique_id=1268062145 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 58.0
+offset_top = 17.0
+offset_right = 74.0
+offset_bottom = 33.0
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("11_ihj5c")
+
+[node name="LevelUpSlot9" parent="NinePatchRect" unique_id=1106889394 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 37.0
+offset_top = 94.0
+offset_right = 53.0
+offset_bottom = 110.0
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("12_ri4vi")
+
+[node name="LevelUpSlot10" parent="NinePatchRect" unique_id=381484574 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 97.0
+offset_top = 140.0
+offset_right = 113.0
+offset_bottom = 156.0
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("13_h24a0")
+
+[node name="LevelUpSlot11" parent="NinePatchRect" unique_id=749977348 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 97.0
+offset_top = 110.0
+offset_right = 113.0
+offset_bottom = 126.0
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("14_vlyjv")
+
+[node name="LevelUpSlot12" parent="NinePatchRect" unique_id=34056989 instance=ExtResource("2_uk41u")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 17.0
+offset_top = 119.0
+offset_right = 33.0
+offset_bottom = 135.0
+grow_horizontal = 1
+grow_vertical = 1
+slot_icon = ExtResource("15_g85cl")
+
+[connection signal="mouse_entered" from="NinePatchRect/LevelUpSlot13" to="." method="_on_level_up_slot_13_mouse_entered"]
