@@ -663,7 +663,7 @@ position = Vector2(-2, 1)
 scale = Vector2(3, 3)
 
 [node name="Zombie3" parent="Enemies" unique_id=1549774318 instance=ExtResource("7_6q6d4")]
-position = Vector2(145.33333, 72.00001)
+position = Vector2(562, 154.33331)
 
 [node name="Apples" type="Node2D" parent="." unique_id=785236959]
 

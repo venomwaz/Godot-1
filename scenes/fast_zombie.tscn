@@ -164,7 +164,6 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_uvvwm")
 
 [node name="HealthBar" parent="." index="6" unique_id=25520891]
-visible = false
 position = Vector2(-19, 12)
 
 [node name="HeadSFX" parent="." index="8" unique_id=427691498]
