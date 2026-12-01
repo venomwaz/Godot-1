@@ -1,22 +1,27 @@
+extends State
 class_name JumpState
-extends PlayerState
+var jump_force = 600.0
 
-func _enter(_previous_state: State) -> void:
-	player.stop_jump_timers()
-
-func _physics_update(delta: float) -> void:
-	player.apply_gravity(delta)
-	player.apply_movement(delta, player.jumping_acc_time, player.jumping_dec_time)
-	player.try_wall_jump()
-	player.try_coyote_wall_jump()
-	player.try_wall_jump_buffer_timer()
-	player.try_dash()
-	player.try_corner_correction(delta)
-	player.update_flip_h()
-	player.apply_move_anim()
-	player.update_shape_scale(delta)
+func enter():
+	print("jump","******************************")
+	if player.jump_force:
+		jump_force = player.jump_force
+	if player.landed:
+		player.landed = false
+	player.velocity.y = jump_force
 	
+
+func physics_update(delta:float):
+	player.velocity.y += player.GRAVITY * delta
+	var direction = Input.get_axis("left", "right")
+	if direction != 0:
+		player.velocity.x = move_toward(player.velocity.x, direction * player.SPEED, 1000 * delta)
+	else:
+		player.velocity.x = move_toward(player.velocity.x, 0, player.GRAVITY * delta)
 	player.move_and_slide()
 	
-	if player.velocity.y >= 0:
-		switch_to("FallState")
+	if player.is_on_floor():
+		if direction != 0:
+			state_machine.change_state("walkstate")
+		else:
+			state_machine.change_state("idlestate")

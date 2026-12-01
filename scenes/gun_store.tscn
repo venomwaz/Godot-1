@@ -43,65 +43,65 @@ layout_mode = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1614012781]
 layout_mode = 2
 
-[node name="WEP1" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=788842093]
+[node name="PISTOL" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=788842093]
 layout_mode = 2
 text = "PISTOL"
 
-[node name="WEP2" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=79264303]
+[node name="SHOTGUN" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=79264303]
 layout_mode = 2
 text = "SHOTGUN"
 
-[node name="WEP3" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=2018528702]
+[node name="SAWED" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=2018528702]
 layout_mode = 2
 text = "SAWED OFF"
 
-[node name="WEP4" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=847417268]
+[node name="ELEPHANT" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=847417268]
 layout_mode = 2
 text = "ELEPHANT GUN"
 
-[node name="WEP14" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1305888138]
+[node name="DEAGLE" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer" unique_id=1305888138]
 layout_mode = 2
 text = "DEAGLE"
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=429896145]
 layout_mode = 2
 
-[node name="WEP5" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1386072556]
+[node name="MG" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1386072556]
 layout_mode = 2
 text = "MACHINE GUN"
 
-[node name="WEP6" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=868968546]
+[node name="NEGEV" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=868968546]
 layout_mode = 2
 text = "NEGEV"
 
-[node name="WEP7" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1951904707]
+[node name="SNIPER" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1951904707]
 layout_mode = 2
 text = "SNIPER"
 
-[node name="WEP8" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1732139539]
+[node name="AA12" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1732139539]
 layout_mode = 2
 text = "AA12"
 
-[node name="WEP13" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1204844038]
+[node name="AKIMBO" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1204844038]
 layout_mode = 2
 text = "AKIMBO"
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=653955852]
 layout_mode = 2
 
-[node name="WEP9" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer3" unique_id=574461409]
+[node name="GOD" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer3" unique_id=574461409]
 layout_mode = 2
 text = "GOD GUN"
 
-[node name="WEP10" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer3" unique_id=1893657681]
+[node name="THANATOS" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer3" unique_id=1893657681]
 layout_mode = 2
 text = "THANATOS"
 
-[node name="WEP11" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer3" unique_id=137496579]
+[node name="FLINT" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer3" unique_id=137496579]
 layout_mode = 2
 text = "FLINT PISTOL"
 
-[node name="WEP12" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer3" unique_id=1965366683]
+[node name="UZI" type="Button" parent="PanelContainer/HBoxContainer/VBoxContainer3" unique_id=1965366683]
 layout_mode = 2
 text = "UZI"
 
@@ -109,18 +109,18 @@ text = "UZI"
 layout_mode = 2
 text = "CANCEL"
 
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/WEP1" to="." method="_on_wep_1_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/WEP2" to="." method="_on_wep_2_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/WEP3" to="." method="_on_wep_3_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/WEP4" to="." method="_on_wep_4_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/WEP14" to="." method="_on_wep_14_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer2/WEP5" to="." method="_on_wep_5_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer2/WEP6" to="." method="_on_wep_6_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer2/WEP7" to="." method="_on_wep_7_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer2/WEP8" to="." method="_on_wep_8_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer2/WEP13" to="." method="_on_wep_13_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer3/WEP9" to="." method="_on_wep_9_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer3/WEP10" to="." method="_on_wep_10_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer3/WEP11" to="." method="_on_wep_11_pressed"]
-[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer3/WEP12" to="." method="_on_wep_12_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/PISTOL" to="." method="_on_wep_1_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/SHOTGUN" to="." method="_on_wep_2_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/SAWED" to="." method="_on_wep_3_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/ELEPHANT" to="." method="_on_wep_4_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer/DEAGLE" to="." method="_on_wep_14_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer2/MG" to="." method="_on_wep_5_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer2/NEGEV" to="." method="_on_wep_6_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer2/SNIPER" to="." method="_on_wep_7_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer2/AA12" to="." method="_on_wep_8_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer2/AKIMBO" to="." method="_on_wep_13_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer3/GOD" to="." method="_on_wep_9_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer3/THANATOS" to="." method="_on_wep_10_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer3/FLINT" to="." method="_on_wep_11_pressed"]
+[connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer3/UZI" to="." method="_on_wep_12_pressed"]
 [connection signal="pressed" from="PanelContainer/HBoxContainer/VBoxContainer3/CANCEL" to="." method="_on_cancel_pressed"]

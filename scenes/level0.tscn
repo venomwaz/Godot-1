@@ -698,8 +698,8 @@ position = Vector2(192, 256)
 position = Vector2(1291, -33)
 scale = Vector2(3, 3)
 
-[node name="EnemySpawner" parent="Spawners" unique_id=65202320 instance=ExtResource("8_wrnl3")]
-position = Vector2(135.66666, 92.00001)
+[node name="EnemySpawner2" parent="Spawners" unique_id=65202320 instance=ExtResource("8_wrnl3")]
+position = Vector2(221.33334, 79.66666)
 
 [node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=238334279]
 position = Vector2(0, -2)

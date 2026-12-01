@@ -1,5 +1,17 @@
 [gd_scene format=3 uid="uid://ducp7rsjpf40n"]
 
+[ext_resource type="Script" uid="uid://bwbxypkqm7bgl" path="res://unused/state_machine.gd" id="1_rew2i"]
+[ext_resource type="Script" uid="uid://btp87202ddbxl" path="res://unused/air_entry_state.gd" id="2_546si"]
+[ext_resource type="Script" uid="uid://dx15tnwh62i1l" path="res://unused/fall_state.gd" id="3_ckgbn"]
+[ext_resource type="Script" uid="uid://cl2swaeebfu0s" path="res://unused/jump_state.gd" id="4_hmaao"]
+[ext_resource type="Script" uid="uid://b6w2sn3ikefko" path="res://unused/floor_entry_state.gd" id="5_xyp1h"]
+[ext_resource type="Script" uid="uid://m06e3ohv0ud1" path="res://unused/idle_state.gd" id="6_3napl"]
+[ext_resource type="Script" uid="uid://bgrdchyvffn8v" path="res://unused/run_state.gd" id="7_61gy6"]
+[ext_resource type="Script" uid="uid://b04xgcpknjjdw" path="res://unused/wall_slide_state.gd" id="8_7kdc6"]
+[ext_resource type="Script" uid="uid://d00j5gw538kn2" path="res://unused/wall_jump_state.gd" id="9_d8ofh"]
+[ext_resource type="Script" uid="uid://crbn04ab1d1vk" path="res://unused/dash_state.gd" id="10_tcltc"]
+[ext_resource type="Script" uid="uid://4bph0s5cnohn" path="res://unused/state.gd" id="11_ebevu"]
+
 [sub_resource type="BoxMesh" id="BoxMesh_qnmj6"]
 size = Vector3(48, 64, 1)
 
@@ -33,3 +45,102 @@ mesh = SubResource("BoxMesh_4anbu")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=561696663]
 position = Vector2(0, -31)
 shape = SubResource("RectangleShape2D_qnmj6")
+
+[node name="StateMachine" type="Node" parent="CollisionShape2D" unique_id=1078727015 node_paths=PackedStringArray("default_state")]
+script = ExtResource("1_rew2i")
+default_state = NodePath("AirEntryState")
+metadata/_custom_type_script = "uid://bwbxypkqm7bgl"
+
+[node name="AirEntryState" type="Node" parent="CollisionShape2D/StateMachine" unique_id=1661107507]
+script = ExtResource("2_546si")
+metadata/_custom_type_script = "uid://btp87202ddbxl"
+
+[node name="FallState" type="Node" parent="CollisionShape2D/StateMachine/AirEntryState" unique_id=1676775910]
+script = ExtResource("3_ckgbn")
+metadata/_custom_type_script = "uid://dx15tnwh62i1l"
+
+[node name="JumpState" type="Node" parent="CollisionShape2D/StateMachine/AirEntryState" unique_id=833958381]
+script = ExtResource("4_hmaao")
+metadata/_custom_type_script = "uid://cl2swaeebfu0s"
+
+[node name="FloorEntryState" type="Node" parent="CollisionShape2D/StateMachine" unique_id=1268520329]
+script = ExtResource("5_xyp1h")
+metadata/_custom_type_script = "uid://b6w2sn3ikefko"
+
+[node name="IdleState" type="Node" parent="CollisionShape2D/StateMachine/FloorEntryState" unique_id=2040391247]
+script = ExtResource("6_3napl")
+metadata/_custom_type_script = "uid://m06e3ohv0ud1"
+
+[node name="RunState" type="Node" parent="CollisionShape2D/StateMachine/FloorEntryState" unique_id=146487319]
+script = ExtResource("7_61gy6")
+metadata/_custom_type_script = "uid://bgrdchyvffn8v"
+
+[node name="WallSlideState" type="Node" parent="CollisionShape2D/StateMachine" unique_id=1318627147]
+script = ExtResource("8_7kdc6")
+metadata/_custom_type_script = "uid://b04xgcpknjjdw"
+
+[node name="WallJumpState" type="Node" parent="CollisionShape2D/StateMachine" unique_id=103768616]
+script = ExtResource("9_d8ofh")
+metadata/_custom_type_script = "uid://d00j5gw538kn2"
+
+[node name="DashState" type="Node" parent="CollisionShape2D/StateMachine" unique_id=2077521047]
+script = ExtResource("10_tcltc")
+metadata/_custom_type_script = "uid://crbn04ab1d1vk"
+
+[node name="DamageState" type="Node" parent="CollisionShape2D/StateMachine" unique_id=1585889224]
+script = ExtResource("11_ebevu")
+
+[node name="Dead" type="Node" parent="CollisionShape2D/StateMachine/DamageState" unique_id=1434210946]
+script = ExtResource("11_ebevu")
+
+[node name="Hurt" type="Node" parent="CollisionShape2D/StateMachine/DamageState" unique_id=566750545]
+script = ExtResource("11_ebevu")
+
+[node name="Shoot" type="Node" parent="CollisionShape2D/StateMachine" unique_id=1752889897]
+script = ExtResource("11_ebevu")
+
+[node name="Punch" type="Node" parent="CollisionShape2D/StateMachine" unique_id=63312267]
+script = ExtResource("11_ebevu")
+
+[node name="Timers" type="Node" parent="CollisionShape2D" unique_id=1159517133]
+
+[node name="JumpPeakGravity" type="Timer" parent="CollisionShape2D/Timers" unique_id=2121427404]
+unique_name_in_owner = true
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+
+[node name="JumpCoyote" type="Timer" parent="CollisionShape2D/Timers" unique_id=8486698]
+unique_name_in_owner = true
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+
+[node name="JumpBuffer" type="Timer" parent="CollisionShape2D/Timers" unique_id=2121297739]
+unique_name_in_owner = true
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+
+[node name="WallJumpCoyote" type="Timer" parent="CollisionShape2D/Timers" unique_id=1646835650]
+unique_name_in_owner = true
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+
+[node name="WallJumpBuffer" type="Timer" parent="CollisionShape2D/Timers" unique_id=116412979]
+unique_name_in_owner = true
+process_callback = 0
+wait_time = 0.1
+one_shot = true
+
+[node name="DashCooldown" type="Timer" parent="CollisionShape2D/Timers" unique_id=400959119]
+unique_name_in_owner = true
+process_callback = 0
+one_shot = true
+
+[node name="AfterDashGravity" type="Timer" parent="CollisionShape2D/Timers" unique_id=592411323]
+unique_name_in_owner = true
+process_callback = 0
+wait_time = 0.1
+one_shot = true

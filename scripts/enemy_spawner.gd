@@ -15,16 +15,12 @@ var queue = []
 var rng
 var index = 0
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for i in get_children():
 		if i is Marker2D:
 			spawn_points.append(i)
 	queue.resize(10)
-
 	#print(abs(int(randfn(0, 5)))%queue.size())
-
-	
 
 func fill_queue(spawn_types, maxx):
 	queue = spawn_types.duplicate()
@@ -35,14 +31,12 @@ func fill_queue(spawn_types, maxx):
 	
 
 func _on_timer_timeout() -> void:
-	#print("spawner timeout")
 	if queue == null:
-		#print("q null")
 		return
 	rng = randf_range(0.5,0.6)
 	var spawn = spawn_points[randi() % spawn_points.size()]
 	var zombie
-	#print(queue, " is the queue")
+	print(queue, " is the queue")
 	var in_order = false
 	
 	if in_order:

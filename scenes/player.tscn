@@ -22,7 +22,6 @@
 [ext_resource type="Texture2D" uid="uid://n68udigsbboe" path="res://assets/images/player/main_new/idle-sheet.png" id="10_t4otl"]
 [ext_resource type="Texture2D" uid="uid://bq5qdcxuxound" path="res://assets/images/player/main/jump_gun_shoot.png" id="11_fulsm"]
 [ext_resource type="Texture2D" uid="uid://drnni2kfgebc7" path="res://assets/images/player/main/crawl_moving_gun.png" id="12_qfm1y"]
-[ext_resource type="Texture2D" uid="uid://clb5aspjpxqjk" path="res://assets/images/enemies/basic/basic.png" id="14_ujl30"]
 [ext_resource type="Script" uid="uid://j1exst6rx3wg" path="res://scripts/generic_hitbox.gd" id="17_60mlk"]
 [ext_resource type="Texture2D" uid="uid://c7fda2rkcn08p" path="res://assets/images/player/main/run_shoot.png" id="17_i4ail"]
 [ext_resource type="PackedScene" uid="uid://dyk1x42umi4cn" path="res://scenes/sword.tscn" id="20_60mlk"]
@@ -30,18 +29,11 @@
 [ext_resource type="AudioStream" uid="uid://8qek52sg07ee" path="res://assets/sounds/Damage5.ogg" id="22_a38lo"]
 [ext_resource type="AudioStream" uid="uid://cagvfnr6su0eg" path="res://assets/sounds/hurt.wav" id="23_4ni07"]
 [ext_resource type="Script" uid="uid://2skrj0n5af3c" path="res://inventory/inventory_manager.gd" id="27_31cv2"]
-[ext_resource type="Script" uid="uid://bwbxypkqm7bgl" path="res://scripts/state_machine.gd" id="30_gl8cc"]
-[ext_resource type="Script" uid="uid://4bph0s5cnohn" path="res://scripts/state.gd" id="33_bj30b"]
-[ext_resource type="Script" uid="uid://btp87202ddbxl" path="res://scripts/states/air_entry_state.gd" id="33_giy8y"]
-[ext_resource type="Script" uid="uid://dx15tnwh62i1l" path="res://scripts/states/fall_state.gd" id="34_fdfoy"]
+[ext_resource type="Script" uid="uid://3mhw4u4ei64a" path="res://scripts/states/state_machine.gd" id="32_gl8cc"]
 [ext_resource type="Script" uid="uid://ixhc5gq4c7s8" path="res://scenes/animation_manager.gd" id="35_bj30b"]
-[ext_resource type="Script" uid="uid://cl2swaeebfu0s" path="res://scripts/states/jump_state.gd" id="35_hhpqf"]
-[ext_resource type="Script" uid="uid://b6w2sn3ikefko" path="res://scripts/states/floor_entry_state.gd" id="36_g5jhy"]
-[ext_resource type="Script" uid="uid://m06e3ohv0ud1" path="res://scripts/states/idle_state.gd" id="37_holxr"]
-[ext_resource type="Script" uid="uid://bgrdchyvffn8v" path="res://scripts/states/run_state.gd" id="38_mx1m4"]
-[ext_resource type="Script" uid="uid://b04xgcpknjjdw" path="res://scripts/states/wall_slide_state.gd" id="39_4gjji"]
-[ext_resource type="Script" uid="uid://d00j5gw538kn2" path="res://scripts/states/wall_jump_state.gd" id="40_u2ulf"]
-[ext_resource type="Script" uid="uid://crbn04ab1d1vk" path="res://scripts/states/dash_state.gd" id="41_6e8lb"]
+[ext_resource type="Script" uid="uid://bjxwj1g784vm4" path="res://scripts/states/jump_state.gd" id="35_hhpqf"]
+[ext_resource type="Script" uid="uid://y14c20k1tdur" path="res://scripts/states/walk_state.gd" id="35_jc3p3"]
+[ext_resource type="Script" uid="uid://7bc8ofig3csc" path="res://scripts/states/idle_state.gd" id="37_holxr"]
 
 [sub_resource type="Resource" id="Resource_wnwbv"]
 script = ExtResource("3_dt7fs")
@@ -164,14 +156,6 @@ region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_31cv2"]
 atlas = ExtResource("10_qfm1y")
-region = Rect2(64, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wqfne"]
-atlas = ExtResource("14_ujl30")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wnwbv"]
-atlas = ExtResource("14_ujl30")
 region = Rect2(64, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tuyoq"]
@@ -335,17 +319,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_wqfne")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_wnwbv")
-}],
-"loop": true,
-"name": &"new_animation",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_tuyoq")
 }, {
 "duration": 1.0,
@@ -441,9 +414,8 @@ inv = SubResource("Resource_wqfne")
 texture_filter = 1
 position = Vector2(0, 0.33333302)
 sprite_frames = SubResource("SpriteFrames_k8pa6")
-animation = &"idle_2"
+animation = &"running_gun"
 autoplay = "idle"
-frame_progress = 0.30550885
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1403777034]
 self_modulate = Color(0.71353877, 0.23190475, 0.31179297, 1)
@@ -576,108 +548,25 @@ one_shot = true
 wait_time = 0.2
 one_shot = true
 
-[node name="AnimationManager" type="Node2D" parent="." unique_id=673364118]
+[node name="AnimationManager" type="Node2D" parent="." unique_id=2028295995]
 script = ExtResource("35_bj30b")
 
-[node name="StateMachine" type="Node" parent="." unique_id=1931721036 node_paths=PackedStringArray("target_node", "default_state")]
-script = ExtResource("30_gl8cc")
-target_node = NodePath("..")
-default_state = NodePath("AirEntryState")
-metadata/_custom_type_script = "uid://bwbxypkqm7bgl"
+[node name="StateMachine" type="Node" parent="." unique_id=673735002 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("32_gl8cc")
+initial_state = NodePath("IdleState")
+metadata/_custom_type_script = "uid://3mhw4u4ei64a"
 
-[node name="AirEntryState" type="Node" parent="StateMachine" unique_id=1849988652]
-script = ExtResource("33_giy8y")
-metadata/_custom_type_script = "uid://btp87202ddbxl"
-
-[node name="FallState" type="Node" parent="StateMachine/AirEntryState" unique_id=773304183]
-script = ExtResource("34_fdfoy")
-metadata/_custom_type_script = "uid://dx15tnwh62i1l"
-
-[node name="JumpState" type="Node" parent="StateMachine/AirEntryState" unique_id=415891719]
-script = ExtResource("35_hhpqf")
-metadata/_custom_type_script = "uid://cl2swaeebfu0s"
-
-[node name="FloorEntryState" type="Node" parent="StateMachine" unique_id=1841653523]
-script = ExtResource("36_g5jhy")
-metadata/_custom_type_script = "uid://b6w2sn3ikefko"
-
-[node name="IdleState" type="Node" parent="StateMachine/FloorEntryState" unique_id=1779825544]
+[node name="IdleState" type="Node" parent="StateMachine" unique_id=890972495]
 script = ExtResource("37_holxr")
-metadata/_custom_type_script = "uid://m06e3ohv0ud1"
+metadata/_custom_type_script = "uid://7bc8ofig3csc"
 
-[node name="RunState" type="Node" parent="StateMachine/FloorEntryState" unique_id=1680316761]
-script = ExtResource("38_mx1m4")
-metadata/_custom_type_script = "uid://bgrdchyvffn8v"
+[node name="JumpState" type="Node" parent="StateMachine" unique_id=1782812967]
+script = ExtResource("35_hhpqf")
+metadata/_custom_type_script = "uid://bjxwj1g784vm4"
 
-[node name="WallSlideState" type="Node" parent="StateMachine" unique_id=1454327608]
-script = ExtResource("39_4gjji")
-metadata/_custom_type_script = "uid://b04xgcpknjjdw"
-
-[node name="WallJumpState" type="Node" parent="StateMachine" unique_id=1531143332]
-script = ExtResource("40_u2ulf")
-metadata/_custom_type_script = "uid://d00j5gw538kn2"
-
-[node name="DashState" type="Node" parent="StateMachine" unique_id=7928633]
-script = ExtResource("41_6e8lb")
-metadata/_custom_type_script = "uid://crbn04ab1d1vk"
-
-[node name="DamageState" type="Node" parent="StateMachine" unique_id=343313869]
-script = ExtResource("33_bj30b")
-
-[node name="Dead" type="Node" parent="StateMachine/DamageState" unique_id=1826755619]
-script = ExtResource("33_bj30b")
-
-[node name="Hurt" type="Node" parent="StateMachine/DamageState" unique_id=1103161988]
-script = ExtResource("33_bj30b")
-
-[node name="Shoot" type="Node" parent="StateMachine" unique_id=727018046]
-script = ExtResource("33_bj30b")
-
-[node name="Punch" type="Node" parent="StateMachine" unique_id=998871082]
-script = ExtResource("33_bj30b")
-
-[node name="Timers" type="Node" parent="." unique_id=537096141]
-
-[node name="JumpPeakGravity" type="Timer" parent="Timers" unique_id=1030772348]
-unique_name_in_owner = true
-process_callback = 0
-wait_time = 0.1
-one_shot = true
-
-[node name="JumpCoyote" type="Timer" parent="Timers" unique_id=830605212]
-unique_name_in_owner = true
-process_callback = 0
-wait_time = 0.1
-one_shot = true
-
-[node name="JumpBuffer" type="Timer" parent="Timers" unique_id=2049662268]
-unique_name_in_owner = true
-process_callback = 0
-wait_time = 0.1
-one_shot = true
-
-[node name="WallJumpCoyote" type="Timer" parent="Timers" unique_id=1847269974]
-unique_name_in_owner = true
-process_callback = 0
-wait_time = 0.1
-one_shot = true
-
-[node name="WallJumpBuffer" type="Timer" parent="Timers" unique_id=1858168637]
-unique_name_in_owner = true
-process_callback = 0
-wait_time = 0.1
-one_shot = true
-
-[node name="DashCooldown" type="Timer" parent="Timers" unique_id=491322110]
-unique_name_in_owner = true
-process_callback = 0
-one_shot = true
-
-[node name="AfterDashGravity" type="Timer" parent="Timers" unique_id=2018677972]
-unique_name_in_owner = true
-process_callback = 0
-wait_time = 0.1
-one_shot = true
+[node name="WalkState" type="Node" parent="StateMachine" unique_id=1967035000]
+script = ExtResource("35_jc3p3")
+metadata/_custom_type_script = "uid://y14c20k1tdur"
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Hurtbox" to="." method="_on_hitbox_body_entered"]

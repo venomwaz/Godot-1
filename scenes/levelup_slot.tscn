@@ -28,7 +28,6 @@ layout_mode = 2
 
 [node name="item_display" type="Sprite2D" parent="CenterContainer/Panel" unique_id=37192616]
 position = Vector2(-2.3841858e-07, 4.7683716e-07)
-scale = Vector2(0.375, 0.37500003)
 
 [node name="Button" type="Button" parent="CenterContainer/Panel" unique_id=319766755]
 layout_mode = 0
