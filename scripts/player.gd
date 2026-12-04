@@ -1,6 +1,18 @@
 extends CharacterBody2D
 class_name Player
+
+
+
 const GRAVITY = 1600.0
+@export var inv: Inventory
+@export var SPEED: float = 400.0
+@export var punch_damage: float = 10.0
+@export var health: float = 100.0
+@export var max_hp: float = 100.0 
+
+
+
+
 # --- WĘZŁY ---
 @onready var weapon_ui
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
@@ -34,16 +46,17 @@ var scroll_cooldown: int = 100
 
 
 # --- EKSPORTY ---
-@export var inv: Inventory
-@export var SPEED: float = 400.0
-@export var punch_damage: float = 10.0
+
+
+
 var temp_punch_damage: float = punch_damage
-@export var health: float = 100.0
-@export var max_hp: float = 100.0 
 var reload_table = [null, null, null, null, null, null, null, null, null, null]
 var zoom_min = Vector2(0.01, 0.01)
 var zoom_max = Vector2(2.5, 2.5)
 var zoom_speed = Vector2(0.1, 0.1)
+
+
+
 # --- STAŁE ---
 var jump_force: float = -800.0
 const correctionAmount: float = 1.5
@@ -62,8 +75,6 @@ var can_stand_back_up: bool = true
 var can_move: bool = true
 #var can_jump: bool = true
 #var queue_jump: bool = false
-var is_punching: bool = false
-var is_able_to_punch: bool = true
 var is_shooting: bool = false
 var is_crawling: bool = false
 var is_staring: bool = false
@@ -147,17 +158,17 @@ func _on_timer_timeout() -> void:
 func _physics_process(delta: float) -> void:
 	#_on_wall = is_on_wall()
 
-	if not is_alive:
-		apply_gravity(delta)
-		return 
+	#if not is_alive:
+		#apply_gravity(delta)
+		#return 
 
 	handle_input()
-	apply_gravity(delta)
-	handle_movement()
+	#apply_gravity(delta)
+	#handle_movement()
 	handle_flipping_and_hitbox()
 	update_animations()
 	
-	move_and_slide()
+	#move_and_slide()
 	health_bar.update_health(health, max_hp)
 
 # --- MECHANIKI INPUTU ---
@@ -395,13 +406,7 @@ func shoot() -> void:
 		stop_animations = true
 		current_gun.shoot()
 		animated_sprite_2d.flip_h = get_global_mouse_position().x < global_position.x
-		if abs(velocity.y) > 0.01:
-			short_animation("jump_shoot", 0.05)
-		else:
-			if abs(velocity.x)>0.01:
-				short_animation("shoot_running", 0.05)
-			else:
-				short_animation("shoot", 0.05)
+
 
 func attack() -> void:
 	#hitbox_punch.monitoring = true
@@ -535,17 +540,5 @@ func apply_knockback(body: Node2D, kb_force: float) -> void:
 	tween.tween_property(self, "velocity:x", 0.0, knockback_time).from(target_velocity_x)
 
 
-func _on_punch_cooldown_timeout() -> void:
-	is_punching = false
 
-	
-
-
-func _on_short_animation_timer_timeout() -> void:
-	if !is_alive:
-		return
-	stop_animations = false
-	hitbox_punch.monitoring = false
-	hitbox_punch_tip.monitoring = false 
-	is_shooting = false
 	

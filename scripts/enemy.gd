@@ -6,7 +6,7 @@ var player
 @onready var main = get_tree().current_scene
 @export var health = 100.0
 var max_distance = 0.0
-@onready var shot_cooldown_timer: Timer = $ShotCooldown
+@onready var shot_cooldown_timer: Timer 
 var base_health
 @export var gravity_mass: float = 1.0
 @export var jump_on_attack: bool = false
@@ -51,6 +51,8 @@ var path_index: int = 0
 var path_update_timer: float = 0.0
 var is_shooting
 func _ready() -> void:
+	if has_node("ShotCooldown"):
+		shot_cooldown_timer =  $ShotCooldown
 	hurtbox_offset = body_hurtbox.position
 	player = get_tree().get_first_node_in_group("player")
 	add_to_group("enemy")

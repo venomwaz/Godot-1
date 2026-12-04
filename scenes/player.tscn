@@ -31,8 +31,11 @@
 [ext_resource type="Script" uid="uid://2skrj0n5af3c" path="res://inventory/inventory_manager.gd" id="27_31cv2"]
 [ext_resource type="Script" uid="uid://3mhw4u4ei64a" path="res://scripts/states/state_machine.gd" id="32_gl8cc"]
 [ext_resource type="Script" uid="uid://ixhc5gq4c7s8" path="res://scenes/animation_manager.gd" id="35_bj30b"]
+[ext_resource type="Script" uid="uid://d1021dkegbwkm" path="res://scripts/states/fall_state.gd" id="35_hax0n"]
 [ext_resource type="Script" uid="uid://bjxwj1g784vm4" path="res://scripts/states/jump_state.gd" id="35_hhpqf"]
 [ext_resource type="Script" uid="uid://y14c20k1tdur" path="res://scripts/states/walk_state.gd" id="35_jc3p3"]
+[ext_resource type="Script" uid="uid://d4f0cgvtj2imd" path="res://scripts/states/punch_state.gd" id="36_jc3p3"]
+[ext_resource type="Script" uid="uid://cqg7h6dnss8m5" path="res://scripts/states/shoot_state.gd" id="37_hax0n"]
 [ext_resource type="Script" uid="uid://7bc8ofig3csc" path="res://scripts/states/idle_state.gd" id="37_holxr"]
 
 [sub_resource type="Resource" id="Resource_wnwbv"]
@@ -202,25 +205,9 @@ region = Rect2(64, 0, 64, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_tuyoq")
-}],
-"loop": false,
-"name": &"attack",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("4_l71n6")
-}],
-"loop": false,
-"name": &"attack_crawl",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": ExtResource("2_qlg0r")
 }],
-"loop": true,
+"loop": 1,
 "name": &"die",
 "speed": 20.0
 }, {
@@ -228,7 +215,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("6_ke2ow")
 }],
-"loop": true,
+"loop": 1,
 "name": &"hurt",
 "speed": 5.0
 }, {
@@ -239,7 +226,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_smehm")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 4.0
 }, {
@@ -250,7 +237,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cs1tg")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_2",
 "speed": 4.0
 }, {
@@ -261,7 +248,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4r5pv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_crawl",
 "speed": 2.0
 }, {
@@ -272,7 +259,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4ni07")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_crawl_gun",
 "speed": 2.0
 }, {
@@ -283,7 +270,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_oprun")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle_gun",
 "speed": 4.0
 }, {
@@ -294,7 +281,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y4r1p")
 }],
-"loop": true,
+"loop": 1,
 "name": &"jump",
 "speed": 8.0
 }, {
@@ -305,16 +292,24 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_31cv2")
 }],
-"loop": true,
+"loop": 1,
 "name": &"jump_gun",
 "speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("11_fulsm")
+"texture": ExtResource("2_tuyoq")
 }],
-"loop": true,
-"name": &"jump_shoot",
+"loop": 0,
+"name": &"punch",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_l71n6")
+}],
+"loop": 0,
+"name": &"punch_crawl",
 "speed": 5.0
 }, {
 "frames": [{
@@ -324,7 +319,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d2wvv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"running",
 "speed": 8.0
 }, {
@@ -335,7 +330,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_i4ail")
 }],
-"loop": true,
+"loop": 1,
 "name": &"running_crawl",
 "speed": 2.0
 }, {
@@ -346,7 +341,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ke2ow")
 }],
-"loop": true,
+"loop": 1,
 "name": &"running_crawl_gun",
 "speed": 2.0
 }, {
@@ -357,7 +352,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qfm1y")
 }],
-"loop": true,
+"loop": 1,
 "name": &"running_gun",
 "speed": 8.0
 }, {
@@ -365,8 +360,16 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("8_ur7pv")
 }],
-"loop": true,
+"loop": 1,
 "name": &"shoot",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_fulsm")
+}],
+"loop": 1,
+"name": &"shoot_jump",
 "speed": 5.0
 }, {
 "frames": [{
@@ -376,7 +379,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dt7fs")
 }],
-"loop": true,
+"loop": 1,
 "name": &"shoot_running",
 "speed": 8.0
 }]
@@ -414,7 +417,7 @@ inv = SubResource("Resource_wqfne")
 texture_filter = 1
 position = Vector2(0, 0.33333302)
 sprite_frames = SubResource("SpriteFrames_k8pa6")
-animation = &"running_gun"
+animation = &"shoot_jump"
 autoplay = "idle"
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=1403777034]
@@ -567,6 +570,18 @@ metadata/_custom_type_script = "uid://bjxwj1g784vm4"
 [node name="WalkState" type="Node" parent="StateMachine" unique_id=1967035000]
 script = ExtResource("35_jc3p3")
 metadata/_custom_type_script = "uid://y14c20k1tdur"
+
+[node name="FallState" type="Node" parent="StateMachine" unique_id=359703493]
+script = ExtResource("35_hax0n")
+metadata/_custom_type_script = "uid://bi2l2s582fvh8"
+
+[node name="PunchState" type="Node" parent="StateMachine" unique_id=1049827112]
+script = ExtResource("36_jc3p3")
+metadata/_custom_type_script = "uid://bi2l2s582fvh8"
+
+[node name="ShootState" type="Node" parent="StateMachine" unique_id=902751746]
+script = ExtResource("37_hax0n")
+metadata/_custom_type_script = "uid://bi2l2s582fvh8"
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="body_entered" from="Hurtbox" to="." method="_on_hitbox_body_entered"]

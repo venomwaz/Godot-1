@@ -1,27 +1,31 @@
 extends State
 class_name JumpState
-var jump_force = 600.0
+
+var _just_entered := false
 
 func enter():
-	print("jump","******************************")
-	if player.jump_force:
-		jump_force = player.jump_force
-	if player.landed:
-		player.landed = false
-	player.velocity.y = jump_force
-	
+	print("jump ******************************")
+	player.landed = false
+	player.velocity.y = player.jump_force
+	player.animated_sprite_2d.play("jump_gun")
+	_just_entered = true          
 
-func physics_update(delta:float):
-	player.velocity.y += player.GRAVITY * delta
+func physics_update(delta: float):
 	var direction = Input.get_axis("left", "right")
+
 	if direction != 0:
-		player.velocity.x = move_toward(player.velocity.x, direction * player.SPEED, 1000 * delta)
+		player.velocity.x = move_toward(player.velocity.x, direction * player.SPEED, 3000 * delta)
 	else:
 		player.velocity.x = move_toward(player.velocity.x, 0, player.GRAVITY * delta)
+
 	player.move_and_slide()
-	
+
+	if _just_entered:
+		_just_entered = false
+		return
+
 	if player.is_on_floor():
-		if direction != 0:
-			state_machine.change_state("walkstate")
-		else:
-			state_machine.change_state("idlestate")
+		state_machine.change_state("idlestate" if direction == 0 else "walkstate")
+		return
+	if player.velocity.y > 0:
+		state_machine.change_state("fallstate")

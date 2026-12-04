@@ -1,6 +1,6 @@
 extends Node
 class_name State
-
+var ignore_gravity: bool = false  
 var state_machine: StateMachine
 
 var player: CharacterBody2D
@@ -16,9 +16,9 @@ func exit():
 
 func update(delta:float):
 	pass
-	
+
 func physics_update(delta:float):
 	pass
-	
+
 func handle_input(event: InputEvent):
 	pass
