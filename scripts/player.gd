@@ -43,20 +43,12 @@ var knockback_stoppage: float = 0.0
 var knockback_dir: float = 0.0
 var last_scroll_time: int = 0
 var scroll_cooldown: int = 100
-
-
 # --- EKSPORTY ---
-
-
-
 var temp_punch_damage: float = punch_damage
 var reload_table = [null, null, null, null, null, null, null, null, null, null]
 var zoom_min = Vector2(0.01, 0.01)
 var zoom_max = Vector2(2.5, 2.5)
 var zoom_speed = Vector2(0.1, 0.1)
-
-
-
 # --- STAŁE ---
 var jump_force: float = -800.0
 const correctionAmount: float = 1.5
@@ -173,7 +165,7 @@ func _physics_process(delta: float) -> void:
 
 # --- MECHANIKI INPUTU ---
 func handle_input() -> void:
-	#print(jetpack_fuel)
+	print(jetpack_fuel)
 	if is_knocked_back:
 		return
 	
@@ -480,7 +472,6 @@ func equip_gun(index: int) -> void:
 		g.set_physics_process(false)
 	current_gun_index = index
 	current_gun = guns[current_gun_index]
-	current_gun.ready_to_fire = false
 	if is_gunman:
 		current_gun.show()
 	current_gun.set_process(true)

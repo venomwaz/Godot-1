@@ -22,7 +22,6 @@ var can_shoot: bool = true
 #@onready var ray_cast_2d: RayCast2D 
 
 var bullets_fired = 0
-var ready_to_fire = false
 @onready var crosshair: Marker2D
 var rng 
 var is_enemy: bool = false
@@ -35,110 +34,93 @@ var reload_bar = preload("res://scenes/reload_bar.tscn")
 var player_offset 
 var marker_pos: Vector2
 @onready var gun_owner
+
 func _ready() -> void:
 	if gun_owner.name == "Player":
 		crosshair = $"../Marker2D"
 		player = get_parent() as CharacterBody2D
-		#print(gun_owner.name, " name of gun owner")
-		
 	else:
-		
 		player = get_tree().get_first_node_in_group("player")
-		#print(player, " playeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeer")
 		is_enemy = true
 		crosshair = get_parent().find_child("Crosshair")
-		#ray_cast_2d = get_parent().find_child("RayCast2D")
-		
-		#print(crosshair)
 	gun_sprite.texture = load("res://assets/images/weapons/%s.png" % gun_sprite_name)
-	
-
 
 func _physics_process(_delta: float) -> void:
 	if is_enemy:
 		player = get_tree().get_first_node_in_group("player")
-	#print(self.is_node_ready() , is_instance_valid(crosshair) ,is_instance_valid(player), player, "enemy: ",is_enemy)
+	
 	if self.is_node_ready() and is_instance_valid(crosshair) and is_instance_valid(player):
 		if gun_owner == player:
 			look_at(get_global_mouse_position())
 		else:
 			look_at(player.global_position)
 		barrel_origin = barrel.global_position
-		if(!ready_to_fire):
-			ready_to_fire = true
-		if (is_enemy):
-			#ray_cast_2d.target_position = player.position
-			pass
-	
-
-
 
 
 func shoot():
-	if not ready_to_fire:
-		return
 	if bullets_fired >= mag_size and !is_reloading:
 		weapon_reload()
 		return
-	if can_shoot and gun_owner != null and !is_reloading:
-		#print(gun_owner, " gun owner")
-		can_shoot = false
-		bullets_fired += 1
-		for i in gun_bullet_count:
-			rng = randf_range(gun_rng_max/6, gun_rng_max)
-			var rng2 = 1 if randf() < 0.5 else -1
+	if !can_shoot  or gun_owner == null or is_reloading:
+		return
+		
+	can_shoot = false
+	bullets_fired += 1
+	
+	for i in gun_bullet_count:
+		rng = randf_range(gun_rng_max/6, gun_rng_max)
+		var rng2 = 1 if randf() < 0.5 else -1
+		
+		if gun_owner == player:
+			player.is_shooting = true
+		
+		var bullet_instance = bullet.instantiate()
+		bullet_instance.bullet_owner = gun_owner
+		bullet_instance.bullet_damage = self.gun_bullet_damage
+		bullet_instance.bullet_speed = self.gun_bullet_speed
+		bullet_instance.max_range = self.gun_max_range
+		bullet_instance.kb_force_bullet = self.gun_knockback
+		bullet_instance.pierce = self.gun_bullet_pierce
+		bullet_instance.damage_falloff = self.gun_damage_falloff
+		bullet_instance.global_position = barrel_origin if barrel_origin else global_position
+		
+		if has_spread:
+			var deviation = deg_to_rad(arc) / 3.0
+			var offset = randfn(0.0, deviation)
+			offset = clamp(offset, -arc, arc)
 			if gun_owner == player:
-				player.is_shooting = true
-			var bullet_instance = bullet.instantiate()
-			bullet_instance.bullet_owner = gun_owner
-			bullet_instance.bullet_damage = self.gun_bullet_damage
-			bullet_instance.bullet_speed = self.gun_bullet_speed
-			bullet_instance.max_range = self.gun_max_range
-			bullet_instance.kb_force_bullet = self.gun_knockback
-			bullet_instance.pierce = self.gun_bullet_pierce
-			bullet_instance.damage_falloff = self.gun_damage_falloff
-			bullet_instance.global_position = barrel_origin if barrel_origin else global_position
-			if has_spread:
-				var deviation = deg_to_rad(arc) / 3.0
-				var offset = randfn(0.0, deviation)
-				offset = clamp(offset, -arc, arc)
+				bullet_instance.rotation = crosshair.global_rotation + offset
+			else:
+				bullet_instance.rotation = self.rotation
+		else:
+			if gun_bullet_count == 1:
 				if gun_owner == player:
-					bullet_instance.rotation = crosshair.global_rotation + offset
+					bullet_instance.rotation = crosshair.global_rotation 
 				else:
 					bullet_instance.rotation = self.rotation
 			else:
-				if gun_bullet_count == 1:
-					if gun_owner == player:
-						bullet_instance.rotation = crosshair.global_rotation 
-					else:
-						bullet_instance.rotation = self.rotation
-				else:
-					var arc_rad = deg_to_rad(arc)
-					var increment = arc_rad / (gun_bullet_count)
-					
-					bullet_instance.global_rotation = (
-						crosshair.global_rotation + 
-						increment * i - 
-						arc_rad/2
-						+ (rng2*rng)
-					)
-			
-			get_tree().root.call_deferred("add_child", bullet_instance)
-			
-			#if(gun_base_sound > 1):
+				var arc_rad = deg_to_rad(arc)
+				var increment = arc_rad / (gun_bullet_count)
 				
-			gun_sound.pitch_scale = randf_range(0.9,1.1)
-			gun_sound.play()
-		await get_tree().create_timer(1.0/gun_fire_rate).timeout
-		can_shoot = true
-		if gun_owner == player:
-			player.is_shooting = false
+				bullet_instance.global_rotation = (
+					crosshair.global_rotation + 
+					increment * i - 
+					arc_rad/2
+					+ (rng2*rng)
+				)
+		get_tree().root.call_deferred("add_child", bullet_instance)
+		gun_sound.pitch_scale = randf_range(0.9,1.1)
+		gun_sound.play()
+		
+	await get_tree().create_timer(1.0/gun_fire_rate).timeout
+	can_shoot = true
+	
+	if gun_owner == player:
+		player.is_shooting = false
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("reload") and !is_reloading and bullets_fired != 0 and is_current_gun:
 		weapon_reload()
-
-		
 	if event.is_action_pressed("debug") :
 		#print("    ", is_reloading)
 		pass

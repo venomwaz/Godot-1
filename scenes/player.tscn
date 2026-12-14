@@ -207,7 +207,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_qlg0r")
 }],
-"loop": 1,
+"loop": true,
 "name": &"die",
 "speed": 20.0
 }, {
@@ -215,7 +215,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("6_ke2ow")
 }],
-"loop": 1,
+"loop": true,
 "name": &"hurt",
 "speed": 5.0
 }, {
@@ -226,7 +226,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_smehm")
 }],
-"loop": 1,
+"loop": true,
 "name": &"idle",
 "speed": 4.0
 }, {
@@ -237,7 +237,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cs1tg")
 }],
-"loop": 1,
+"loop": true,
 "name": &"idle_2",
 "speed": 4.0
 }, {
@@ -248,7 +248,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4r5pv")
 }],
-"loop": 1,
+"loop": true,
 "name": &"idle_crawl",
 "speed": 2.0
 }, {
@@ -259,7 +259,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4ni07")
 }],
-"loop": 1,
+"loop": true,
 "name": &"idle_crawl_gun",
 "speed": 2.0
 }, {
@@ -270,7 +270,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_oprun")
 }],
-"loop": 1,
+"loop": true,
 "name": &"idle_gun",
 "speed": 4.0
 }, {
@@ -281,7 +281,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_y4r1p")
 }],
-"loop": 1,
+"loop": true,
 "name": &"jump",
 "speed": 8.0
 }, {
@@ -292,7 +292,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_31cv2")
 }],
-"loop": 1,
+"loop": true,
 "name": &"jump_gun",
 "speed": 8.0
 }, {
@@ -300,7 +300,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_tuyoq")
 }],
-"loop": 0,
+"loop": false,
 "name": &"punch",
 "speed": 5.0
 }, {
@@ -308,7 +308,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_l71n6")
 }],
-"loop": 0,
+"loop": false,
 "name": &"punch_crawl",
 "speed": 5.0
 }, {
@@ -319,7 +319,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_d2wvv")
 }],
-"loop": 1,
+"loop": true,
 "name": &"running",
 "speed": 8.0
 }, {
@@ -330,7 +330,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_i4ail")
 }],
-"loop": 1,
+"loop": true,
 "name": &"running_crawl",
 "speed": 2.0
 }, {
@@ -341,7 +341,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ke2ow")
 }],
-"loop": 1,
+"loop": true,
 "name": &"running_crawl_gun",
 "speed": 2.0
 }, {
@@ -352,7 +352,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qfm1y")
 }],
-"loop": 1,
+"loop": true,
 "name": &"running_gun",
 "speed": 8.0
 }, {
@@ -360,7 +360,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("8_ur7pv")
 }],
-"loop": 1,
+"loop": true,
 "name": &"shoot",
 "speed": 5.0
 }, {
@@ -368,7 +368,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("11_fulsm")
 }],
-"loop": 1,
+"loop": true,
 "name": &"shoot_jump",
 "speed": 5.0
 }, {
@@ -379,7 +379,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dt7fs")
 }],
-"loop": 1,
+"loop": true,
 "name": &"shoot_running",
 "speed": 8.0
 }]

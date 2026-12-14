@@ -84,11 +84,9 @@ func _ready() -> void:
 		new_gun.has_spread = true
 		add_child(new_gun)
 		current_gun = new_gun
-		current_gun.ready_to_fire = false
 		current_gun.set_process(true)
 		current_gun.set_physics_process(true)
 		current_gun.is_current_gun = true
-		current_gun.ready_to_fire = true
 		
 
 		
